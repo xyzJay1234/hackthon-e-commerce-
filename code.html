@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>McLAREN 720S | Kinetic Noir</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#93000a",
+                      "on-primary-container": "#fff5f3",
+                      "primary-fixed-dim": "#ffb4aa",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "primary-fixed": "#ffdad5",
+                      "surface-container-highest": "#353534",
+                      "on-secondary": "#303030",
+                      "surface-container-lowest": "#0e0e0e",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "tertiary-fixed-dim": "#a7c8ff",
+                      "on-secondary-container": "#b7b5b4",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary": "#003061",
+                      "secondary-fixed": "#e4e2e1",
+                      "inverse-primary": "#c0000c",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#d5e3ff",
+                      "secondary-container": "#474746",
+                      "on-surface-variant": "#e9bcb6",
+                      "surface-container": "#201f1f",
+                      "outline-variant": "#5e3f3b",
+                      "primary": "#ffb4aa",
+                      "tertiary": "#a7c8ff",
+                      "surface-bright": "#3a3939",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-fixed": "#001b3c",
+                      "surface": "#131313",
+                      "on-tertiary-container": "#f5f7ff",
+                      "on-background": "#e5e2e1",
+                      "primary-container": "#e30613",
+                      "secondary": "#c8c6c5",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-dim": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#474746",
+                      "surface-variant": "#353534",
+                      "on-primary-fixed-variant": "#930007",
+                      "outline": "#af8782",
+                      "error": "#ffb4ab",
+                      "background": "#131313",
+                      "on-primary": "#690003",
+                      "tertiary-container": "#0071d4",
+                      "on-tertiary-fixed-variant": "#004788",
+                      "on-primary-fixed": "#410001",
+                      "inverse-surface": "#e5e2e1",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#ffb4aa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+        }
+        .spotlight-hero {
+            background: radial-gradient(circle at top left, rgba(58, 57, 57, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at top right, rgba(58, 57, 57, 0.15) 0%, transparent 50%);
+        }
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .primary-gradient-btn {
+            background: linear-gradient(45deg, #e30613, #c0000c);
+            box-shadow: 0 0 15px rgba(227, 6, 19, 0.2);
+        }
+        .primary-gradient-btn:hover {
+            box-shadow: 0 0 25px rgba(227, 6, 19, 0.4);
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-primary-container selection:text-white">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Canvas Scroll Intro -->
+<div class="fixed top-0 left-0 w-full h-screen z-0 pointer-events-none">
+    <canvas id="hero-lightpass" class="w-full h-full object-cover block"></canvas>
+</div>
+
+<div class="intro-spacer relative w-full h-[300vh] mb-[150vh] z-0">
+    <div class="scroll-indicator fixed bottom-10 left-1/2 -translate-x-1/2 text-center text-white tracking-[2px] text-xs z-10 opacity-70">
+        <p>SCROLL TO EXPERIENCE</p>
+    </div>
+</div>
+
+<div class="landing-wrapper relative z-10 bg-[#131313] w-full">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 flex justify-between items-center px-12 py-6 w-full max-w-none bg-surface/60 backdrop-blur-xl dark:bg-black/60">
+<a href="#hero-section" class="text-xl font-black tracking-tighter text-on-surface dark:text-gray-100 hover:text-primary-container transition-colors">McLAREN</a>
+<div class="hidden md:flex items-center gap-8 font-['Inter'] tracking-tight text-[0.6875rem] font-bold uppercase">
+<a class="text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors" href="#hero-section">Models</a>
+<a class="text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors" href="#performance-section">Experience</a>
+<a class="text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors" href="#configurator-section">Ownership</a>
+<a class="text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors" href="#video-section">Racing</a>
+</div>
+<div class="flex items-center gap-4 font-['Inter'] tracking-tight text-[0.6875rem] font-bold uppercase">
+<!-- Shopping Cart Toggle -->
+<button id="cart-toggle-btn" class="relative text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors flex items-center p-2 mr-2" title="View Saved Configurations">
+    <span class="material-symbols-outlined text-lg">shopping_cart</span>
+    <span id="cart-badge" class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container text-[8px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center scale-0 transition-all duration-300">0</span>
+</button>
+<button id="nav-inquiry-btn" class="text-on-surface/70 dark:text-gray-400 hover:text-on-surface transition-colors">Inquiry</button>
+<button id="nav-configure-btn" class="px-6 py-2 bg-primary-container text-on-primary-container rounded-sm hover:scale-95 transition-transform">Configure</button>
+</div>
+</nav>
+<!-- Section 1: HERO -->
+<section id="hero-section" class="relative h-screen flex flex-col justify-center items-center spotlight-hero px-12 overflow-hidden">
+<div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&amp;w=2070&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-20" data-alt="dramatic low angle shot of a red McLaren 720S in a dark moody studio with spotlighting hitting the sharp carbon fiber edges"></div>
+<div class="relative z-10 text-center flex flex-col items-center">
+<span class="label-sm text-primary-container tracking-[0.3em] font-bold uppercase mb-4">Precision Engineering</span>
+<h1 class="text-[5rem] md:text-[8rem] font-black tracking-tighter leading-[0.8] mb-12">
+                ENGINEERED<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-on-surface via-primary-container to-inverse-primary">FOR SPEED</span>
+</h1>
+<div class="relative w-full max-w-5xl h-[400px] md:h-[500px]">
+<img class="w-full h-full object-contain filter drop-shadow-[0_35px_35px_rgba(227,6,19,0.3)] transform -rotate-3 translate-y-12" data-alt="front three-quarter view of a red McLaren supercar, sleek aerodynamics visible, dark studio lighting with sharp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASw5cXjzRuDKsbb8SiH3bB6skwlI-dflcXWPmLiHKz-TJ9X2wSuIh8Vq77Vgx0MWgzsEvOyDvaCiEwHNO4OV4UudgSrbsFf7-FPC4oMutSzU5kysUPivAzsqW-SvGcIcDp1v3GII47D5eXDj2-EHG2zbWBtFqJzjG5pIQY9EtsTO8NcJnDPuMwPqCgEzdoUvV7rYivoqp04ybSQaIJVBPXbLvK0lL2FnUpoCr7jkNFia3F6CdDJsRqFUgW71YmV7Kg4vncVnxuBQ"/>
+</div>
+<button id="hero-explore-btn" class="mt-20 primary-gradient-btn px-12 py-5 rounded-md font-bold uppercase tracking-widest text-sm transition-all duration-300">
+                Explore The 720S
+            </button>
+</div>
+</section>
+<!-- Section 2: PERFORMANCE -->
+<section id="performance-section" class="relative py-32 px-12 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+<div class="max-w-2xl">
+<span class="text-[0.6875rem] font-bold uppercase tracking-[0.4em] text-primary-container mb-6 block">Benchmarks Redefined</span>
+<h2 class="text-5xl font-medium tracking-tight">More Than Just a Car.</h2>
+</div>
+<p class="max-w-sm text-on-surface/60 font-body leading-relaxed">
+                    The 720S is a supercar that challenges the status quo. It is the result of a relentless pursuit of performance and driver engagement.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5">
+<div class="p-16 bg-surface flex flex-col justify-center items-center group hover:bg-surface-container transition-colors duration-500">
+<span class="text-7xl font-bold tracking-tighter mb-4 text-on-surface group-hover:text-primary-container transition-colors">710</span>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface/40">Horsepower</span>
+</div>
+<div class="p-16 bg-surface flex flex-col justify-center items-center group hover:bg-surface-container transition-colors duration-500">
+<div class="flex items-baseline gap-2">
+<span class="text-7xl font-bold tracking-tighter mb-4 text-on-surface group-hover:text-primary-container transition-colors">2.9</span>
+<span class="text-2xl font-bold text-on-surface/40">s</span>
+</div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface/40">0 - 100 KM/H</span>
+</div>
+<div class="p-16 bg-surface flex flex-col justify-center items-center group hover:bg-surface-container transition-colors duration-500">
+<div class="flex items-baseline gap-2">
+<span class="text-7xl font-bold tracking-tighter mb-4 text-on-surface group-hover:text-primary-container transition-colors">341</span>
+</div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface/40">Top Speed KM/H</span>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+    <button id="tech-specs-toggle-btn" class="px-8 py-3 bg-surface-container text-on-surface hover:bg-surface-container-high border border-white/5 rounded-sm hover:scale-95 transition-all duration-300 font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">tune</span>
+        Detailed Specifications
+    </button>
+</div>
+</div>
+<div class="mt-24 w-full h-[600px] overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover grayscale brightness-50" data-alt="long exposure shot of a high-performance car speeding through a neon-lit city at night, motion blur background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPaVZarJuO0955AWXn4Bj9FwnBLnb5ou8GgfDHrdBDm6KoFitL50jdi7dhySwYURRgMF1isYAdJ8goebQ7-motLDvLwh7U6IucP37u5i4THnS0wIKee2GGFL_CIIDNghinZ6ZfYza77VwQ0wlfwfXE93kv6ARrnbcyPAwIxYpf__csPJ-dvI-F_TSxE9a_9mUN7MwSbaq9Hp-HaOBOJEFP5V-WD9CXZGc4JXBLBWetTTisH7e5bw_jUgQag3GHjUSfsfQj9HzfMg"/>
+</div>
+</section>
+<!-- Section 3: EXPLORE DETAILS (Split Layout) -->
+<section class="py-32 px-12 bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+<!-- Left: Floating Images -->
+<div class="w-full lg:w-1/2 relative h-[600px]">
+<div class="absolute top-0 left-0 w-3/4 h-3/4 bg-surface-container rounded-xl overflow-hidden shadow-2xl z-20">
+    <!-- Engine Detail Image -->
+    <img id="img-detail-engine" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100" data-alt="close up of the engine bay of a supercar, intricate mechanical parts and carbon fiber textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_l-wWO2Xbv9KEdic1KeGDKM7q8zeGptWydgCp4whV2ZBc2DJ2ztG_7NNAU7TAXJ7JNutt9lwSAXigAupSwUFp5ZOMIIeJ1hitks4SpIs3_w9ZPogTvY1tFTxTuwh_R_151nDqcwR0N0izyTBxEhcV7HBOgeXawPdyJtn4Ks9MO4Nbcg7AzUwo-px0aaa7YUtUr4Zgs5IeG0kw_cMKPnjw5NmnUGYZ2ISecaAN8kcPPOTlQTssd-kihdBt_RJ3mp4QzV_VHx68rw"/>
+    <!-- Aero Detail Image -->
+    <img id="img-detail-aero" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" data-alt="aerodynamic rear wing of a McLaren supercar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPaVZarJuO0955AWXn4Bj9FwnBLnb5ou8GgfDHrdBDm6KoFitL50jdi7dhySwYURRgMF1isYAdJ8goebQ7-motLDvLwh7U6IucP37u5i4THnS0wIKee2GGFL_CIIDNghinZ6ZfYza77VwQ0wlfwfXE93kv6ARrnbcyPAwIxYpf__csPJ-dvI-F_TSxE9a_9mUN7MwSbaq9Hp-HaOBOJEFP5V-WD9CXZGc4JXBLBWetTTisH7e5bw_jUgQag3GHjUSfsfQj9HzfMg"/>
+    <!-- Tech Detail Image -->
+    <img id="img-detail-tech" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" data-alt="McLaren 720S digital folding driver display" src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?q=80&w=1000"/>
+    <!-- Interior Detail Image -->
+    <img id="img-detail-interior" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" data-alt="luxury interior seat details of a supercar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ7kPmHLsvaNwSzVRUuICQOCgt4hG0Gi2NMwdwaT_YhOhdlYkXL156qG2wRYab8tyMs4AsQJYoMVApYQiuQG4pVxKtJocP8nosC1tYmf7tM3KeA1kt9Wa0s2JwA__tJInc3BEY0-nRCDzw4c6imcrmnrqmn8BMH2hZK0EUNB0Iiib_UyTY4LEtG8AtHgc_HR0luxbPSv7LQlMK16ocP_B41cChQzwW4Jj479npFEG5znlvrj_xT6b_1Zq5WmUoovdlDYzPH8_XTA"/>
+</div>
+<div class="absolute bottom-0 right-0 w-2/3 h-2/3 bg-surface-container-high rounded-xl overflow-hidden shadow-2xl z-10 border border-white/5">
+    <img class="w-full h-full object-cover" data-alt="luxury interior of a McLaren 720S with red leather stitching and digital dashboard displays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ7kPmHLsvaNwSzVRUuICQOCgt4hG0Gi2NMwdwaT_YhOhdlYkXL156qG2wRYab8tyMs4AsQJYoMVApYQiuQG4pVxKtJocP8nosC1tYmf7tM3KeA1kt9Wa0s2JwA__tJInc3BEY0-nRCDzw4c6imcrmnrqmn8BMH2hZK0EUNB0Iiib_UyTY4LEtG8AtHgc_HR0luxbPSv7LQlMK16ocP_B41cChQzwW4Jj479npFEG5znlvrj_xT6b_1Zq5WmUoovdlDYzPH8_XTA"/>
+</div>
+</div>
+<!-- Right: Accordion UI -->
+<div class="w-full lg:w-1/2 space-y-6">
+<div class="mb-12">
+<span class="label-sm text-primary-container uppercase tracking-widest">Masterpiece</span>
+<h2 class="text-4xl font-bold tracking-tight mt-4">Every detail, obsessed over.</h2>
+</div>
+<!-- Accordion Items -->
+<div class="space-y-4" id="details-accordion">
+    <!-- Engine -->
+    <div class="accordion-item glass-panel p-8 border-l-2 border-primary-container cursor-pointer transition-all duration-300" data-target="engine">
+        <div class="flex justify-between items-center">
+            <h3 class="text-xl font-bold text-on-surface">The Engine</h3>
+            <span class="material-symbols-outlined transition-transform duration-300">expand_less</span>
+        </div>
+        <div class="accordion-content mt-4 overflow-hidden transition-all duration-500 max-h-40">
+            <p class="text-on-surface/70 leading-relaxed text-sm">
+                The 4.0L twin-turbocharged V8 is a marvel of light-weighting and brute force, positioned perfectly for optimal weight distribution. Producing 710 HP and 770 Nm of torque, it features twin-scroll turbochargers, dry-sump lubrication, and launches the 720S with violent yet controlled acceleration.
+            </p>
+        </div>
+    </div>
+    <!-- Aerodynamics -->
+    <div class="accordion-item bg-surface-container-low p-8 hover:bg-surface-container border-l-2 border-transparent cursor-pointer transition-all duration-300" data-target="aero">
+        <div class="flex justify-between items-center">
+            <h3 class="text-xl font-medium text-on-surface/80 group-hover:text-on-surface">Aerodynamic Design</h3>
+            <span class="material-symbols-outlined text-on-surface/40 transition-transform duration-300">expand_more</span>
+        </div>
+        <div class="accordion-content mt-0 overflow-hidden transition-all duration-500 max-h-0">
+            <p class="text-on-surface/70 leading-relaxed text-sm">
+                Every curve is functional. The teardrop cabin channels air over the bodywork, while double-walled doors direct air into the high-temperature radiators. An active rear wing adjusts dynamic downforce and acts as an airbrake to stabilize the car under high-speed deceleration.
+            </p>
+        </div>
+    </div>
+    <!-- Technology -->
+    <div class="accordion-item bg-surface-container-low p-8 hover:bg-surface-container border-l-2 border-transparent cursor-pointer transition-all duration-300" data-target="tech">
+        <div class="flex justify-between items-center">
+            <h3 class="text-xl font-medium text-on-surface/80 group-hover:text-on-surface">Proprietary Technology</h3>
+            <span class="material-symbols-outlined text-on-surface/40 transition-transform duration-300">expand_more</span>
+        </div>
+        <div class="accordion-content mt-0 overflow-hidden transition-all duration-500 max-h-0">
+            <p class="text-on-surface/70 leading-relaxed text-sm">
+                Proactive Chassis Control II uses hydraulic dampers linked cross-wise to replace physical anti-roll bars, adjusting suspension parameters in milliseconds. The folding driver display slides away on track mode to reveal a simplified layout focused solely on tachometer and gear selector.
+            </p>
+        </div>
+    </div>
+    <!-- Luxury Interior -->
+    <div class="accordion-item bg-surface-container-low p-8 hover:bg-surface-container border-l-2 border-transparent cursor-pointer transition-all duration-300" data-target="interior">
+        <div class="flex justify-between items-center">
+            <h3 class="text-xl font-medium text-on-surface/80 group-hover:text-on-surface">Luxury Interior</h3>
+            <span class="material-symbols-outlined text-on-surface/40 transition-transform duration-300">expand_more</span>
+        </div>
+        <div class="accordion-content mt-0 overflow-hidden transition-all duration-500 max-h-0">
+            <p class="text-on-surface/70 leading-relaxed text-sm">
+                Surround yourself with premium carbon fiber, hand-stitched Alcantara, and Bridge of Weir leather. The driver-focused cockpit is spacious with exceptional outward visibility, completed by an 8-inch high-resolution infotainment screen and a bespoke 12-speaker Bowers & Wilkins audio system.
+            </p>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: TESTIMONIALS -->
+<section class="py-32 px-12 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-center text-4xl font-black tracking-tight mb-20 uppercase">The Verdict</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface p-8 border border-white/5 relative group hover:-translate-y-2 transition-all duration-300">
+<div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity blur-xl"></div>
+<div class="relative z-10">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface/80 italic mb-8">"The steering feel is otherworldly. It's the most communicative supercar on the market today."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-primary-container/30"></div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest">James W.</h4>
+<span class="text-[10px] text-on-surface/40 uppercase">Collector</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface p-8 border border-white/5 relative group hover:-translate-y-2 transition-all duration-300">
+<div class="relative z-10">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface/80 italic mb-8">"Visibility shouldn't be this good in a car this fast. Truly an everyday supercar."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-primary-container/30"></div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest">Elena R.</h4>
+<span class="text-[10px] text-on-surface/40 uppercase">Journalist</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface p-8 border border-white/5 relative group hover:-translate-y-2 transition-all duration-300">
+<div class="relative z-10">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface/80 italic mb-8">"The 720S isn't just a car; it's a technical masterpiece that rewards every ounce of skill."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-primary-container/30"></div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest">Marco L.</h4>
+<span class="text-[10px] text-on-surface/40 uppercase">Driver</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface p-8 border border-white/5 relative group hover:-translate-y-2 transition-all duration-300">
+<div class="relative z-10">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface/80 italic mb-8">"It makes the competition feel like they're standing still. McLaren is on another level."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-primary-container/30"></div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest">Sarah K.</h4>
+<span class="text-[10px] text-on-surface/40 uppercase">Reviewer</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: VIDEO -->
+<section id="video-section" class="py-32 bg-surface">
+<div class="max-w-6xl mx-auto px-12">
+<div id="video-play-trigger" class="relative w-full aspect-video rounded-2xl overflow-hidden group cursor-pointer">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-50" data-alt="cinematic shot of a McLaren car parked on a mountain road at dusk with the headlights on, creating a dramatic atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMRcjR2zEgAC6Y3xkRLAdpTnttB3usZ3G9i2Ps1fP7ihTsLnFpYlRVqkPp6oxLKKsaGZLxR_NyJc9ijHtP2AGvCsMAFGbUl69iOuJQhx5FVjHiTnI-E7mDZQBFUkVL9MGWEQafApcmN3TTVojdpfgB5hrmSB2OzrlGgFNNl_9hbNLYA6Wpwi-jcb4U37hoKNEzIUpWcchQWa3NTWOhIJ8D8vGhmvPSt5FeMdepyROmGL_QfA85dP647R0ktFzakmDCW1PmtZnF8w"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-24 rounded-full glass-panel flex items-center justify-center border border-white/20 group-hover:scale-110 group-hover:border-primary-container/50 transition-all duration-300">
+<span class="material-symbols-outlined text-4xl text-on-surface" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-12 left-12">
+<h3 class="text-3xl font-bold tracking-tight">The Symphony of Speed</h3>
+<p class="text-on-surface/60 mt-2">Hear the roar of the 720S engine in high fidelity.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: CONFIGURATOR -->
+<section id="configurator-section" class="py-32 px-12 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<span class="label-sm text-primary-container tracking-[0.3em] font-bold uppercase mb-4 block">Craft Your Legend</span>
+<h2 class="text-5xl font-black tracking-tight mb-4 uppercase">Personalize Your 720S</h2>
+<p class="text-on-surface/60 max-w-2xl mx-auto">Choose from a curated selection of finishes and performance features to make this masterpiece truly yours.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-12 items-start">
+<!-- Left: Interactive Preview -->
+<div class="w-full lg:w-2/3 relative aspect-[16/9] bg-surface rounded-2xl overflow-hidden flex items-center justify-center border border-white/5">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(227,6,19,0.1),transparent_70%)]"></div>
+<img id="configurator-car-preview" class="w-full h-full object-contain p-8 drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] car-preview-red" data-alt="high resolution studio side view of a McLaren 720S, showing sleek profile and large wheels" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASw5cXjzRuDKsbb8SiH3bB6skwlI-dflcXWPmLiHKz-TJ9X2wSuIh8Vq77Vgx0MWgzsEvOyDvaCiEwHNO4OV4UudgSrbsFf7-FPC4oMutSzU5kysUPivAzsqW-SvGcIcDp1v3GII47D5eXDj2-EHG2zbWBtFqJzjG5pIQY9EtsTO8NcJnDPuMwPqCgEzdoUvV7rYivoqp04ybSQaIJVBPXbLvK0lL2FnUpoCr7jkNFia3F6CdDJsRqFUgW71YmV7Kg4vncVnxuBQ"/>
+</div>
+<!-- Right: Selection Panel -->
+<div class="w-full lg:w-1/3 glass-panel p-10 rounded-2xl border border-white/10 flex flex-col gap-10">
+<div class="flex border-b border-white/10 mb-8">
+<button class="flex-1 pb-4 text-xs font-bold uppercase tracking-widest border-b-2 border-primary-container text-on-surface" id="tab-exterior">Exterior</button>
+<button class="flex-1 pb-4 text-xs font-bold uppercase tracking-widest border-b-2 border-transparent text-on-surface/40 hover:text-on-surface transition-colors" id="tab-interior">Interior</button>
+</div>
+<div class="space-y-10" id="content-exterior">
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface/40 mb-6">Exterior Finish</h4>
+<div class="flex flex-wrap gap-4" id="paint-swatches">
+<button class="paint-swatch-btn w-10 h-10 rounded-full bg-[#e30613] border-2 border-white/80 ring-offset-2 ring-offset-surface ring-2 ring-primary-container transition-transform hover:scale-110 active" title="Volcano Red" data-color="red" data-color-name="Volcano Red" data-price="4500" data-type="Special Paint"></button>
+<button class="paint-swatch-btn w-10 h-10 rounded-full bg-[#004788] border-2 border-white/10 transition-transform hover:scale-110" title="Aurora Blue" data-color="blue" data-color-name="Aurora Blue" data-price="4500" data-type="Special Paint"></button>
+<button class="paint-swatch-btn w-10 h-10 rounded-full bg-[#1b1c1c] border-2 border-white/10 transition-transform hover:scale-110" title="Onyx Black" data-color="black" data-color-name="Onyx Black" data-price="0" data-type="Standard Paint"></button>
+<button class="paint-swatch-btn w-10 h-10 rounded-full bg-[#e5e2e1] border-2 border-white/10 transition-transform hover:scale-110" title="Silica White" data-color="white" data-color-name="Silica White" data-price="0" data-type="Standard Paint"></button>
+</div>
+<p class="mt-4 text-sm font-medium" id="selected-paint-display">Volcano Red <span class="text-on-surface/40 ml-2 font-normal" id="selected-paint-type">Special Paint (+$4,500)</span></p>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface/40 mb-6">Wheel Design</h4>
+<div class="grid grid-cols-2 gap-4" id="wheel-buttons">
+<button class="wheel-btn p-4 bg-surface-container-high rounded-lg border-2 border-primary-container text-left transition-all hover:bg-surface-bright active" data-wheel-name="10-Spoke Lightweight" data-wheel-finish="Platinum Finish" data-wheel-price="3500">
+<span class="block text-xs font-bold mb-1 uppercase tracking-tighter text-on-surface">10-Spoke Lightweight</span>
+<span class="flex justify-between items-center text-[10px] text-on-surface/40">
+    <span>Platinum Finish</span>
+    <span class="text-primary-container font-semibold">+$3,500</span>
+</span>
+</button>
+<button class="wheel-btn p-4 bg-surface-container-high/50 rounded-lg border-2 border-transparent text-left transition-all hover:bg-surface-bright group" data-wheel-name="5-Twin-Spoke Sport" data-wheel-finish="Stealth Finish" data-wheel-price="0">
+<span class="block text-xs font-bold mb-1 uppercase tracking-tighter text-on-surface group-hover:text-on-surface">5-Twin-Spoke Sport</span>
+<span class="flex justify-between items-center text-[10px] text-on-surface/40">
+    <span>Stealth Finish</span>
+    <span>Included</span>
+</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden space-y-10" id="content-interior">
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface/40 mb-6">Interior Theme</h4>
+<div class="grid grid-cols-1 gap-4" id="interior-buttons">
+<button class="interior-btn p-4 bg-surface-container-high rounded-lg border-2 border-primary-container text-left transition-all hover:bg-surface-bright flex items-center gap-4 active" data-interior-name="Carbon Black Alcantara" data-interior-desc="Performance Trim" data-interior-price="0">
+<div class="w-8 h-8 rounded-sm bg-[#1b1c1c] border border-white/10"></div>
+<div class="flex-1">
+<span class="block text-xs font-bold uppercase tracking-tighter text-on-surface">Carbon Black Alcantara</span>
+<span class="flex justify-between items-center text-[10px] text-on-surface/40">
+    <span>Performance Trim</span>
+    <span>Included</span>
+</span>
+</div>
+</button>
+<button class="interior-btn p-4 bg-surface-container-high/50 rounded-lg border-2 border-transparent text-left transition-all hover:bg-surface-bright group flex items-center gap-4" data-interior-name="Carmine Red Leather" data-interior-desc="Luxury Trim" data-interior-price="6000">
+<div class="w-8 h-8 rounded-sm bg-[#93000a] border border-white/10"></div>
+<div class="flex-1">
+<span class="block text-xs font-bold uppercase tracking-tighter group-hover:text-on-surface">Carmine Red Leather</span>
+<span class="flex justify-between items-center text-[10px] text-on-surface/40">
+    <span>Luxury Trim</span>
+    <span class="text-primary-container font-semibold">+$6,000</span>
+</span>
+</div>
+</button>
+<button class="interior-btn p-4 bg-surface-container-high/50 rounded-lg border-2 border-transparent text-left transition-all hover:bg-surface-bright group flex items-center gap-4" data-interior-name="Scoria Grey Luxury" data-interior-desc="Premium Trim" data-interior-price="4500">
+<div class="w-8 h-8 rounded-sm bg-[#474746] border border-white/10"></div>
+<div class="flex-1">
+<span class="block text-xs font-bold uppercase tracking-tighter group-hover:text-on-surface">Scoria Grey Luxury</span>
+<span class="flex justify-between items-center text-[10px] text-on-surface/40">
+    <span>Premium Trim</span>
+    <span class="text-primary-container font-semibold">+$4,500</span>
+</span>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10 mt-auto">
+<div class="flex justify-between items-baseline mb-6 pt-4">
+    <span class="text-xs font-bold uppercase tracking-widest text-on-surface/40">Estimated MSRP</span>
+    <span id="configurator-total-price" class="text-2xl font-black text-on-surface tracking-tighter">$307,500</span>
+</div>
+<button id="save-config-btn" class="w-full primary-gradient-btn py-5 rounded-md font-bold uppercase tracking-widest text-sm transition-all duration-300 relative group overflow-hidden">
+<span class="relative z-10">Save Configuration</span>
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity"></div>
+</button>
+<p class="text-center mt-4 text-[10px] text-on-surface/40 uppercase tracking-widest">Share configuration with your dealer</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 6: FOOTER -->
+<footer class="bg-surface-container-lowest dark:bg-[#0e0e0e] w-full py-16 px-12 flex flex-col md:flex-row justify-between items-center w-full gap-8 border-t border-white/5">
+<div class="flex flex-col items-center md:items-start">
+<div class="text-lg font-black text-on-surface mb-4">McLAREN</div>
+<p class="font-['Inter'] text-[0.6875rem] font-bold uppercase tracking-widest text-gray-500">© 2024 McLAREN AUTOMOTIVE. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="flex gap-8 font-['Inter'] text-[0.6875rem] font-bold uppercase tracking-widest">
+<a class="text-gray-500 hover:text-gray-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-gray-500 hover:text-gray-300 transition-colors" href="#">Cookies</a>
+<a class="text-gray-500 hover:text-gray-300 transition-colors" href="#">Legal</a>
+<a class="text-gray-500 hover:text-gray-300 transition-colors" href="#">Contact</a>
+<a class="text-gray-500 hover:text-gray-300 transition-colors" href="#">Careers</a>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface/40 hover:text-primary-container transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface/40 hover:text-primary-container transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-on-surface/40 hover:text-primary-container transition-colors" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+</footer>
+
+</div> <!-- Closes landing-wrapper -->
+
+<!-- Shopping Cart Drawer -->
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[500px] z-[95] glass-drawer shadow-[0_0_50px_rgba(0,0,0,0.8)] translate-x-full transition-all duration-500 ease-in-out flex flex-col pointer-events-none">
+    <!-- Header -->
+    <div class="p-8 border-b border-white/5 flex justify-between items-center bg-surface-container-lowest/60">
+        <div>
+            <span class="label-sm text-primary-container uppercase tracking-widest">Selected Builds</span>
+            <h3 class="text-xl font-bold tracking-tight text-on-surface mt-1">My Configurator Cart</h3>
+        </div>
+        <button id="cart-close-btn" class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-on-surface/60 hover:text-on-surface transition-colors pointer-events-auto">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    
+    <!-- Cart Content Container -->
+    <div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-8 pointer-events-auto">
+        <!-- Cart Items List -->
+        <div id="cart-items-list" class="space-y-6">
+            <!-- Items rendered dynamically by JS -->
+        </div>
+        
+        <!-- Reservation / Inquiry Form -->
+        <div id="cart-inquiry-section" class="pt-8 border-t border-white/5 hidden">
+            <div class="mb-6">
+                <span class="label-sm text-primary-container uppercase tracking-widest">Dealer Reservation</span>
+                <h4 class="text-base font-bold text-on-surface mt-1">Request Secure Quote</h4>
+                <p class="text-xs text-on-surface/40 mt-1">Submit your custom builds to a McLaren representative to finalize ownership details.</p>
+            </div>
+            
+            <form id="cart-inquiry-form" class="space-y-6">
+                <div class="relative">
+                    <input type="text" id="inquiry-name" name="name" required class="w-full bg-transparent border-0 border-b border-white/20 focus:border-primary-fixed-dim focus:ring-0 px-0 py-3 text-sm placeholder-white/20 transition-all outline-none" placeholder="FULL NAME">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="relative">
+                        <input type="email" id="inquiry-email" name="email" required class="w-full bg-transparent border-0 border-b border-white/20 focus:border-primary-fixed-dim focus:ring-0 px-0 py-3 text-sm placeholder-white/20 transition-all outline-none" placeholder="EMAIL ADDRESS">
+                    </div>
+                    <div class="relative">
+                        <input type="tel" id="inquiry-phone" name="phone" required class="w-full bg-transparent border-0 border-b border-white/20 focus:border-primary-fixed-dim focus:ring-0 px-0 py-3 text-sm placeholder-white/20 transition-all outline-none" placeholder="PHONE NUMBER">
+                    </div>
+                </div>
+                <div class="relative">
+                    <select id="inquiry-dealer" name="dealer" required class="w-full bg-transparent border-0 border-b border-white/20 focus:border-primary-fixed-dim focus:ring-0 px-0 py-3 text-sm text-on-surface/60 transition-all outline-none">
+                        <option class="bg-[#131313] text-on-surface/60" value="" disabled selected>SELECT PREFERRED DEALER</option>
+                        <option class="bg-[#131313]" value="New York">McLaren New York</option>
+                        <option class="bg-[#131313]" value="London">McLaren London</option>
+                        <option class="bg-[#131313]" value="Monaco">McLaren Monaco</option>
+                        <option class="bg-[#131313]" value="Dubai">McLaren Dubai</option>
+                        <option class="bg-[#131313]" value="Tokyo">McLaren Tokyo</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="w-full primary-gradient-btn py-4 rounded-md font-bold uppercase tracking-widest text-xs transition-all duration-300 relative group overflow-hidden mt-4">
+                    <span class="relative z-10">Submit Reservation Request</span>
+                    <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Summary Footer -->
+    <div id="cart-footer" class="p-8 border-t border-white/5 bg-surface-container-lowest/60 flex flex-col gap-4 hidden">
+        <div class="flex justify-between items-baseline">
+            <span class="text-xs font-bold uppercase tracking-widest text-on-surface/40">Total Estimated Price</span>
+            <span id="cart-total-price" class="text-2xl font-black text-on-surface tracking-tighter">$0</span>
+        </div>
+    </div>
+</div>
+
+<!-- Technical Specifications Drawer -->
+<div id="specs-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[500px] z-[95] glass-drawer shadow-[0_0_50px_rgba(0,0,0,0.8)] translate-x-full transition-all duration-500 ease-in-out flex flex-col pointer-events-none">
+    <!-- Header -->
+    <div class="p-8 border-b border-white/5 flex justify-between items-center bg-surface-container-lowest/60">
+        <div>
+            <span class="label-sm text-primary-container uppercase tracking-widest">TECHNICAL DATA</span>
+            <h3 class="text-xl font-bold tracking-tight text-on-surface mt-1">McLaren 720S Specifications</h3>
+        </div>
+        <button id="specs-close-btn" class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center text-on-surface/60 hover:text-on-surface transition-colors pointer-events-auto">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    
+    <!-- Specs Content -->
+    <div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-10 pointer-events-auto text-sm">
+        <!-- Powertrain Section -->
+        <div>
+            <h4 class="text-xs font-bold uppercase tracking-widest text-primary-container mb-4">Powertrain & Performance</h4>
+            <div class="space-y-4">
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Engine Type</span>
+                    <span class="font-bold text-on-surface text-right">M840T 4.0L Twin-Turbo V8</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Maximum Power</span>
+                    <span class="font-bold text-on-surface">710 HP (720 PS) @ 7,500 RPM</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Maximum Torque</span>
+                    <span class="font-bold text-on-surface">770 Nm (568 lb-ft) @ 5,500 RPM</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Transmission</span>
+                    <span class="font-bold text-on-surface">7-Speed Dual-Clutch SSG</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">0 - 100 km/h (62 mph)</span>
+                    <span class="font-bold text-on-surface">2.9 seconds</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">0 - 200 km/h (124 mph)</span>
+                    <span class="font-bold text-on-surface">7.8 seconds</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Top Speed</span>
+                    <span class="font-bold text-on-surface">341 km/h (212 mph)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chassis & Dynamics Section -->
+        <div>
+            <h4 class="text-xs font-bold uppercase tracking-widest text-primary-container mb-4">Chassis & Dynamics</h4>
+            <div class="space-y-4">
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Chassis Structure</span>
+                    <span class="font-bold text-on-surface text-right">Monocage II Carbon Fiber Monocoque</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Suspension Type</span>
+                    <span class="font-bold text-on-surface">Proactive Chassis Control II</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Braking System</span>
+                    <span class="font-bold text-on-surface text-right">Carbon Ceramic Discs (6-pot F, 4-pot R)</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Aerodynamics</span>
+                    <span class="font-bold text-on-surface">Active Rear Wing with Airbrake</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weight & Dimensions Section -->
+        <div>
+            <h4 class="text-xs font-bold uppercase tracking-widest text-primary-container mb-4">Weight & Dimensions</h4>
+            <div class="space-y-4">
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Lightest Dry Weight</span>
+                    <span class="font-bold text-on-surface">1,283 kg (2,828 lbs)</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Curb Weight</span>
+                    <span class="font-bold text-on-surface">1,419 kg (3,128 lbs)</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Length</span>
+                    <span class="font-bold text-on-surface">4,543 mm</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Width (mirrors folded)</span>
+                    <span class="font-bold text-on-surface">2,059 mm</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-2">
+                    <span class="text-on-surface/50">Height</span>
+                    <span class="font-bold text-on-surface">1,196 mm</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Modal -->
+<div id="video-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 opacity-0 pointer-events-none transition-all duration-500 backdrop-blur-md">
+    <div class="absolute inset-0" id="video-modal-backdrop"></div>
+    <div class="relative w-full max-w-5xl aspect-video mx-4 glass-panel rounded-2xl overflow-hidden border border-white/10 scale-90 transition-transform duration-500" id="video-modal-container">
+        <!-- Close Button -->
+        <button id="video-modal-close" class="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-on-surface hover:text-primary-container transition-colors hover:scale-105">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <!-- YouTube IFrame Container -->
+        <div id="yt-player-container" class="w-full h-full">
+            <!-- Iframe dynamically inserted by JS -->
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
